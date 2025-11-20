@@ -1,0 +1,34 @@
+{
+  "name": "cloudflare-ai-app",
+  "version": "1.0.0",
+  "description": "AI-powered application on Cloudflare with Llama 3.3, voice support, and memory management",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "npm run build:worker && npm run build:pages",
+    "build:worker": "esbuild src/worker.ts --bundle --outfile=dist/worker.js --platform=node --external:cloudflare",
+    "build:pages": "vite build",
+    "preview": "wrangler pages dev dist"
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20231218.0",
+    "hono": "^3.11.0",
+    "nanoid": "^4.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "esbuild": "^0.19.11",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.7",
+    "wrangler": "^3.26.0"
+  }
+}
